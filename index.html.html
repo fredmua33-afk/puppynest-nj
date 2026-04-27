@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PuppyNest NJ — Order Your Puppy Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: #FFFAF5; color: #1a1a1a; line-height: 1.6; }
+
+    nav {
+      background: #fff; border-bottom: 1px solid #f0e8dc;
+      padding: 0 2rem; display: flex; align-items: center;
+      justify-content: space-between; height: 68px;
+      position: sticky; top: 0; z-index: 200;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 22px; color: #FF6B00; font-weight: 700; cursor: pointer; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 13px; color: #555; font-weight: 500; cursor: pointer; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: #FF6B00; }
+    .nav-cta { background: #FF6B00; color: #fff; border: none; padding: 9px 22px; border-radius: 50px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; }
+    .nav-cta:hover { background: #e05a00; }
+
+    .hero { background: #FF6B00; padding: 5rem 2rem 4rem; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: '🐾'; position: absolute; font-size: 140px; opacity: 0.06; top: -20px; left: 0; }
+    .hero::after  { content: '🐶'; position: absolute; font-size: 120px; opacity: 0.06; bottom: -20px; right: 0; }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.2); color: #fff; font-size: 12px; padding: 5px 18px; border-radius: 50px; margin-bottom: 20px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 6vw, 52px); color: #fff; margin-bottom: 12px; line-height: 1.15; }
+    .hero p { font-size: 16px; color: #FFD5A8; margin-bottom: 30px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { background: #fff; color: #FF6B00; border: none; padding: 14px 32px; border-radius: 50px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: transform 0.15s; }
+    .btn-white:hover { transform: scale(1.03); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.5); padding: 14px 32px; border-radius: 50px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .btn-outline:hover { border-color: #fff; }
+
+    .trust { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 1.25rem 2rem; background: #fff3e8; border-bottom: 1px solid #f0e8dc; }
+    .trust-badge { font-size: 12px; color: #854F0B; background: #fff; border: 1px solid #f0d8b8; border-radius: 50px; padding: 6px 16px; font-weight: 500; }
+
+    .section { padding: 4rem 2rem; max-width: 980px; margin: 0 auto; }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 6px; }
+    .sec-sub { font-size: 14px; color: #999; margin-bottom: 2rem; }
+
+    .breed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .breed-card { background: #fff; border: 2px solid #f0e8dc; border-radius: 20px; overflow: hidden; cursor: pointer; transition: border-color 0.2s, transform 0.2s; position: relative; }
+    .breed-card:hover { border-color: #FF6B00; transform: translateY(-4px); }
+    .breed-card.selected { border-color: #FF6B00; }
+    .selected-badge { display: none; position: absolute; top: 12px; right: 12px; background: #FF6B00; color: #fff; font-size: 11px; padding: 4px 12px; border-radius: 50px; font-weight: 500; }
+    .breed-card.selected .selected-badge { display: block; }
+    .breed-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 72px; }
+    .breed-img.orange { background: #FFF3E8; }
+    .breed-img.green  { background: #EAF3DE; }
+    .breed-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .avail-pill { display: inline-block; background: #EAF3DE; color: #27500A; font-size: 11px; padding: 3px 12px; border-radius: 50px; margin-bottom: 10px; border: 1px solid #C0DD97; }
+    .breed-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .breed-tagline { font-size: 13px; color: #999; margin-bottom: 14px; }
+    .breed-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .breed-price { font-size: 22px; font-weight: 500; color: #FF6B00; }
+    .pill { font-size: 11px; padding: 4px 12px; border-radius: 50px; border: 1px solid #f0d8b8; background: #FFF3E8; color: #854F0B; }
+    .pill.green { background: #EAF3DE; color: #27500A; border-color: #C0DD97; }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .order-btn { width: 100%; background: #FF6B00; color: #fff; border: none; padding: 12px; border-radius: 50px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; }
+    .order-btn:hover { background: #e05a00; }
+    .order-btn.green { background: #3B6D11; }
+    .order-btn.green:hover { background: #2f5a0d; }
+
+    .order-section { background: #fff; border: 1px solid #f0e8dc; border-radius: 24px; padding: 2.5rem; margin-top: 2rem; }
+    .order-title { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 6px; color: #FF6B00; }
+    .order-sub { font-size: 13px; color: #999; margin-bottom: 2rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 500; color: #444; }
+    input, select, textarea { padding: 10px 14px; border: 1px solid #e8e0d8; border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif; background: #FFFAF5; color: #1a1a1a; outline: none; transition: border-color 0.2s; width: 100%; }
+    input:focus, select:focus, textarea:focus { border-color: #FF6B00; }
+    textarea { resize: vertical; min-height: 90px; }
+    .submit-btn { width: 100%; background: #FF6B00; color: #fff; border: none; padding: 14px; border-radius: 50px; font-size: 15px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 1.5rem; transition: background 0.2s; }
+    .submit-btn:hover { background: #e05a00; }
+    .form-note { font-size: 12px; color: #aaa; text-align: center; margin-top: 10px; line-height: 1.6; }
+
+    .summary-box { background: #FFF3E8; border: 1px solid #f0d8b8; border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+    .summary-title { font-size: 13px; font-weight: 500; color: #854F0B; margin-bottom: 10px; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 13px; color: #633806; padding: 4px 0; }
+    .summary-row.total { font-weight: 500; font-size: 15px; border-top: 1px solid #f0d8b8; margin-top: 6px; padding-top: 10px; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+    .step-card { background: #fff; border: 1px solid #f0e8dc; border-radius: 16px; padding: 1.5rem 1.25rem; text-align: center; }
+    .step-num { width: 42px; height: 42px; background: #FF6B00; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 16px; margin: 0 auto 14px; }
+    .step-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .step-desc { font-size: 13px; color: #888; line-height: 1.6; }
+
+    .pay-box { background: #fff; border: 1px solid #f0e8dc; border-radius: 20px; padding: 2rem; }
+    .pay-row { display: flex; gap: 16px; padding: 1rem 0; border-bottom: 1px solid #f5f0ea; align-items: flex-start; }
+    .pay-row:first-child { padding-top: 0; }
+    .pay-row:last-child  { padding-bottom: 0; border-bottom: none; }
+    .pay-icon { width: 44px; height: 44px; background: #FFF3E8; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .pay-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .pay-desc { font-size: 13px; color: #888; line-height: 1.6; }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 300; align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: #fff; border-radius: 24px; padding: 2.5rem; max-width: 440px; width: 90%; text-align: center; }
+    .modal-icon { font-size: 56px; margin-bottom: 16px; }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 8px; color: #FF6B00; }
+    .modal-msg { font-size: 14px; color: #666; line-height: 1.7; margin-bottom: 24px; }
+    .modal-close { background: #FF6B00; color: #fff; border: none; padding: 12px 32px; border-radius: 50px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+    footer { background: #1a1a1a; color: #555; text-align: center; padding: 2rem 1rem; font-size: 12px; line-height: 2; }
+    .footer-brand { color: #FF6B00; font-weight: 500; font-size: 15px; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero { padding: 3rem 1.25rem; }
+      .section { padding: 2.5rem 1.25rem; }
+      .order-section { padding: 1.5rem; }
+    }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { animation: fadeUp 0.6s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">🐾 PuppyNest NJ</div>
+  <div class="nav-links">
+    <a href="#breeds">Our puppies</a>
+    <a href="#order">Place order</a>
+    <a href="#how">How it works</a>
+    <a href="#payment">Payment</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order now</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🏡 Home-raised &nbsp;•&nbsp; New Jersey, USA</div>
+  <h1 class="fade-up">Order your perfect<br>puppy online</h1>
+  <p class="fade-up delay-1">French Bulldogs & German Shepherds &nbsp;•&nbsp; Under $500 &nbsp;•&nbsp; PayPal Invoice</p>
+  <div class="hero-btns fade-up delay-2">
+    <button class="btn-white" onclick="document.getElementById('breeds').scrollIntoView({behavior:'smooth'})">Browse puppies</button>
+    <button class="btn-outline" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Place an order</button>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-badge">🏡 Home-raised</div>
+  <div class="trust-badge">✅ Well-socialized</div>
+  <div class="trust-badge">💳 PayPal invoice only</div>
+  <div class="trust-badge">🔒 Down payment to reserve</div>
+  <div class="trust-badge">📍 New Jersey, USA</div>
+  <div class="trust-badge">📸 Photos & videos on request</div>
+</div>
+
+<section class="section" id="breeds">
+  <div class="sec-title">Our puppies</div>
+  <div class="sec-sub">Click a breed to auto-fill your order form below</div>
+  <div class="breed-grid">
+
+    <div class="breed-card" id="card-frenchie" onclick="selectBreed('French Bulldog','frenchie')">
+      <div class="selected-badge">✓ Selected</div>
+      <div class="breed-img orange">🐶</div>
+      <div class="breed-body">
+        <div class="avail-pill">✅ Available now</div>
+        <div class="breed-name">French Bulldog</div>
+        <div class="breed-tagline">Playful, affectionate & perfect for families</div>
+        <div class="breed-meta">
+          <div class="breed-price">Under $500</div>
+          <div class="pill">4–6 weeks old</div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Males available</span>
+          <span class="pill">Females available</span>
+        </div>
+        <button class="order-btn" onclick="event.stopPropagation();selectBreed('French Bulldog','frenchie')">🛒 Order this puppy</button>
+      </div>
+    </div>
+
+    <div class="breed-card" id="card-shepherd" onclick="selectBreed('German Shepherd','shepherd')">
+      <div class="selected-badge">✓ Selected</div>
+      <div class="breed-img green">🐕</div>
+      <div class="breed-body">
+        <div class="avail-pill">✅ Available now</div>
+        <div class="breed-name">German Shepherd</div>
+        <div class="breed-tagline">Loyal, intelligent & easy to train</div>
+        <div class="breed-meta">
+          <div class="breed-price">Under $500</div>
+          <div class="pill green">4–6 weeks old</div>
+        </div>
+        <div class="pill-row">
+          <span class="pill green">Males available</span>
+          <span class="pill green">Females available</span>
+        </div>
+        <button class="order-btn green" onclick="event.stopPropagation();selectBreed('German Shepherd','shepherd')">🛒 Order this puppy</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;" id="order">
+  <div class="sec-title">Place your order</div>
+  <div class="sec-sub">Fill in your details — we'll send your PayPal invoice within 24 hours</div>
+
+  <div class="order-section">
+    <div class="order-title">🐾 Order form</div>
+    <div class="order-sub">All fields required. A down payment invoice will be sent to your email after submission.</div>
+
+    <div class="summary-box" id="summary-box" style="display:none;">
+      <div class="summary-title">📋 Your order summary</div>
+      <div class="summary-row"><span>Breed selected</span><span id="sum-breed">—</span></div>
+      <div class="summary-row"><span>Gender</span><span id="sum-gender">—</span></div>
+      <div class="summary-row"><span>Age</span><span>4–6 weeks old</span></div>
+      <div class="summary-row"><span>Location</span><span>New Jersey, USA</span></div>
+      <div class="summary-row total"><span>Price</span><span>Under $500</span></div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>First name</label>
+        <input type="text" id="fname" placeholder="e.g. John"/>
+      </div>
+      <div class="form-group">
+        <label>Last name</label>
+        <input type="text" id="lname" placeholder="e.g. Smith"/>
+      </div>
+      <div class="form-group full">
+        <label>Email address</label>
+        <input type="email" id="email" placeholder="yourname@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" id="phone" placeholder="+1 (000) 000-0000"/>
+      </div>
+      <div class="form-group">
+        <label>Your state</label>
+        <input type="text" id="state" placeholder="e.g. New York"/>
+      </div>
+      <div class="form-group">
+        <label>Breed</label>
+        <select id="breed" onchange="updateSummary()">
+          <option value="">— Select breed —</option>
+          <option value="French Bulldog">French Bulldog</option>
+          <option value="German Shepherd">German Shepherd</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred gender</label>
+        <select id="gender" onchange="updateSummary()">
+          <option value="">— Select gender —</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="No preference">No preference</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Your PayPal email (for invoice)</label>
+        <input type="email" id="paypal" placeholder="paypal@email.com"/>
+      </div>
+      <div class="form-group full">
+        <label>Additional notes (optional)</label>
+        <textarea id="notes" placeholder="Any questions, special requests, or how you heard about us..."></textarea>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitOrder()">🐾 Submit order & receive PayPal invoice</button>
+    <div class="form-note">
+      By submitting this form you agree to pay a non-refundable down payment via PayPal Invoice to reserve your puppy.<br>
+      Remaining balance is due at pickup in New Jersey. Serious buyers only.
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;" id="how">
+  <div class="sec-title">How it works</div>
+  <div class="sec-sub">Order your puppy in 4 simple steps</div>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-title">Choose your breed</div>
+      <div class="step-desc">Browse our French Bulldogs and German Shepherds and click to select your favourite.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-title">Submit your order</div>
+      <div class="step-desc">Fill in the order form with your name, contact details, breed choice, and PayPal email.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-title">Pay your deposit</div>
+      <div class="step-desc">We send a PayPal invoice within 24 hours. Your down payment officially reserves your puppy.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-title">Pick up your pup!</div>
+      <div class="step-desc">Pay the remaining balance and collect your new furry family member in New Jersey!</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;" id="payment">
+  <div class="sec-title">Payment information</div>
+  <div class="sec-sub">Safe, transparent, and buyer-friendly</div>
+  <div class="pay-box">
+    <div class="pay-row">
+      <div class="pay-icon">💳</div>
+      <div>
+        <div class="pay-title">PayPal invoice only</div>
+        <div class="pay-desc">We accept payment exclusively via PayPal Invoice for the safety of both parties. No cash apps, Zelle, or wire transfers.</div>
+      </div>
+    </div>
+    <div class="pay-row">
+      <div class="pay-icon">🔒</div>
+      <div>
+        <div class="pay-title">Down payment reserves your puppy</div>
+        <div class="pay-desc">A non-refundable down payment is required to secure your chosen puppy. Spots go fast — act quickly!</div>
+      </div>
+    </div>
+    <div class="pay-row">
+      <div class="pay-icon">📧</div>
+      <div>
+        <div class="pay-title">Invoice sent within 24 hours</div>
+        <div class="pay-desc">After you submit your order, we'll send a PayPal invoice to your provided email address promptly.</div>
+      </div>
+    </div>
+    <div class="pay-row">
+      <div class="pay-icon">📍</div>
+      <div>
+        <div class="pay-title">Local pickup — New Jersey, USA</div>
+        <div class="pay-desc">We are based in New Jersey. Local pickup preferred. Exact location shared after deposit is confirmed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">🐾</div>
+    <div class="modal-title">Order received!</div>
+    <div class="modal-msg">
+      Thank you for your order! We'll review your details and send a <strong>PayPal invoice</strong> to your email within <strong>24 hours</strong>.<br><br>
+      Once your down payment is received, your puppy is officially reserved. We can't wait to find you your perfect pup!
+    </div>
+    <button class="modal-close" onclick="closeModal()">Got it, thank you!</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">🐾 PuppyNest NJ</div>
+  <div>French Bulldogs & German Shepherds &nbsp;•&nbsp; New Jersey, USA</div>
+  <div>PayPal Invoice Only &nbsp;•&nbsp; Down Payment Required &nbsp;•&nbsp; Serious Buyers Only</div>
+  <div style="margin-top:8px;font-size:11px;color:#333;">© 2026 PuppyNest NJ. All rights reserved.</div>
+</footer>
+
+<script>
+  function selectBreed(name, key) {
+    document.querySelectorAll('.breed-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById('card-' + key).classList.add('selected');
+    document.getElementById('breed').value = name;
+    updateSummary();
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function updateSummary() {
+    const breed  = document.getElementById('breed').value;
+    const gender = document.getElementById('gender').value;
+    const box    = document.getElementById('summary-box');
+    if (breed) {
+      box.style.display = 'block';
+      document.getElementById('sum-breed').textContent  = breed  || '—';
+      document.getElementById('sum-gender').textContent = gender || '—';
+    }
+  }
+
+  function submitOrder() {
+    const fields = ['fname','lname','email','phone','state','breed','gender','paypal'];
+    for (const id of fields) {
+      if (!document.getElementById(id).value.trim()) {
+        alert('Please fill in all required fields before submitting your order.');
+        return;
+      }
+    }
+    const email  = document.getElementById('email').value;
+    const paypal = document.getElementById('paypal').value;
+    if (!email.includes('@') || !paypal.includes('@')) {
+      alert('Please enter valid email addresses.');
+      return;
+    }
+    document.getElementById('modal').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+    ['fname','lname','email','phone','state','notes','paypal'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('breed').value  = '';
+    document.getElementById('gender').value = '';
+    document.getElementById('summary-box').style.display = 'none';
+    document.querySelectorAll('.breed-card').forEach(c => c.classList.remove('selected'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.breed-card, .step-card, .pay-row').forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
